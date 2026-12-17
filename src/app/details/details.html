@@ -1,0 +1,21 @@
+<section class="page">
+  <a routerLink="/employees">← Back to employees</a>
+
+  @if (employee(); as emp) {
+    <div class="card">
+      <h2>{{ emp.firstName }} {{ emp.lastName }}</h2>
+      <dl>
+        <dt>Employee code</dt><dd>{{ emp.employeeCode }}</dd>
+        <dt>Email</dt><dd>{{ emp.email }}</dd>
+        <dt>Phone</dt><dd>{{ emp.phone }}</dd>
+        <dt>Department</dt><dd>{{ emp.department }}</dd>
+        <dt>Designation</dt><dd>{{ emp.designation }}</dd>
+        <dt>Salary</dt><dd>₹{{ emp.salary }}</dd>
+        <dt>Joining date</dt><dd>{{ emp.joiningDate }}</dd>
+        <dt>Status</dt><dd>{{ emp.status }}</dd>
+      </dl>
+    </div>
+  } @else {
+    <p>Employee not found.</p>
+  }
+</section>

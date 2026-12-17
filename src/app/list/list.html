@@ -1,0 +1,36 @@
+<section class="page">
+  <h2>Employees</h2>
+
+  <input type="search" placeholder="Search by code, name or department"
+    aria-label="Search employees"
+    [value]="search()" (input)="search.set(q.value)" #q />
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th><th>Name</th><th>Department</th>
+          <th>Designation</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of filteredEmployees(); track emp.id) {
+          <tr>
+            <td>{{ emp.employeeCode }}</td>
+            <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.designation }}</td>
+            <td>{{ emp.status }}</td>
+            <td class="actions">
+              <a [href]="'/employees/' + emp.id">View</a>
+              <a [href]="'/employees/' + emp.id + '/edit'">Edit</a>
+              <button type="button" (click)="onDelete(emp.id)">Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">No employees found</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
