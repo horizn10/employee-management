@@ -1,0 +1,9 @@
+.page { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui; }
+input { width: 100%; box-sizing: border-box; padding: .6rem; margin-bottom: 1rem; border: 1px solid #ccc; border-radius: 6px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .7rem; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { background: #f3f4f6; }
+.actions { display: flex; gap: .75rem; align-items: center; }
+a { color: #2563eb; }
+button { color: #b91c1c; background: none; border: 1px solid #b91c1c; border-radius: 6px; padding: .3rem .6rem; cursor: pointer; }
