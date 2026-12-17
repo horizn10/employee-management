@@ -1,21 +1,46 @@
-<section class="page">
-  <a routerLink="/employees">← Back to employees</a>
+<main class="page">
+  <a class="back" routerLink="/employees">← Back to employees</a>
 
   @if (employee(); as emp) {
-    <div class="card">
-      <h2>{{ emp.firstName }} {{ emp.lastName }}</h2>
-      <dl>
-        <dt>Employee code</dt><dd>{{ emp.employeeCode }}</dd>
-        <dt>Email</dt><dd>{{ emp.email }}</dd>
-        <dt>Phone</dt><dd>{{ emp.phone }}</dd>
-        <dt>Department</dt><dd>{{ emp.department }}</dd>
-        <dt>Designation</dt><dd>{{ emp.designation }}</dd>
-        <dt>Salary</dt><dd>₹{{ emp.salary }}</dd>
-        <dt>Joining date</dt><dd>{{ emp.joiningDate }}</dd>
-        <dt>Status</dt><dd>{{ emp.status }}</dd>
-      </dl>
-    </div>
+    <article class="card">
+      <header>
+        <div class="avatar">{{ emp.firstName.charAt(0) }}{{ emp.lastName.charAt(0) }}</div>
+        <div class="info">
+          <h1>{{ emp.firstName }} {{ emp.lastName }}</h1>
+          <p>{{ emp.designation }} · {{ emp.department }}</p>
+        </div>
+        <span class="badge" [class.active]="emp.status.toLowerCase() === 'active'">
+          {{ emp.status }}
+        </span>
+      </header>
+
+      <section>
+        <h2>Contact information</h2>
+        <dl>
+          <div><dt>Email</dt><dd><a [href]="'mailto:' + emp.email">{{ emp.email }}</a></dd></div>
+          <div><dt>Phone</dt><dd><a [href]="'tel:' + emp.phone">{{ emp.phone }}</a></dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Employment details</h2>
+        <dl>
+          <div><dt>Employee code</dt><dd>{{ emp.employeeCode }}</dd></div>
+          <div><dt>Department</dt><dd>{{ emp.department }}</dd></div>
+          <div><dt>Designation</dt><dd>{{ emp.designation }}</dd></div>
+          <div><dt>Joining date</dt><dd>{{ emp.joiningDate | date: 'dd MMM yyyy' }}</dd></div>
+          <div><dt>Salary</dt><dd>{{ emp.salary | currency: 'INR' }}</dd></div>
+        </dl>
+      </section>
+
+      <footer>
+        <a class="btn" [routerLink]="['/employees', emp.id, 'edit']">Edit employee</a>
+      </footer>
+    </article>
   } @else {
-    <p>Employee not found.</p>
+    <div class="card empty">
+      <h1>Employee not found</h1>
+      <p>This employee doesn't exist or may have been removed.</p>
+    </div>
   }
-</section>
+</main>
